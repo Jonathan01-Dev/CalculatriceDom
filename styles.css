@@ -1,0 +1,403 @@
+<<<<<<< HEAD
+/*Nous avons donné notre code à chatGpt pour qu'il nous rédige les commentaires (aucun changement sur notre code a été éffectué par ChatGpt) */
+
+/* Ajoutez ces règles au début de votre fichier CSS */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Couleurs et mise en forme générale du <body> */
+body {
+  background-color: ivory;      /* Fond ivoire */
+  font-size: x-large;           /* Taille de police principale */
+  text-align: center;           /* Texte centré */
+  width: 100%;
+  overflow-x: hidden; /* Empêche le défilement horizontal */
+  padding: 0.5rem;
+}
+
+/* Style de l'en-tête */
+header {
+  color: blueviolet;            /* Couleur du texte de l'en-tête */
+  font-weight: bold;            /* Texte en gras */
+  margin: 1%;                   /* Marge autour */
+}
+
+/* Style commun aux <select> et aux <button> */
+select,
+button {
+  color: orangered;             /* Couleur du texte */
+  border-color: orangered;      /* Couleur de la bordure */
+  border-width: 1%;             /* Épaisseur de la bordure */
+  margin: 1% 1%;                /* Marge intérieure */
+  font-size: x-large;           /* Taille de police */
+  font-weight: bold;            /* Texte en gras */
+}
+
+/* Style des champs <input> */
+input {
+  font-size: inherit;           /* Hérite de la taille de police parent */
+  border-color: blue;           /* Bordure bleue */
+  color: blue;                  /* Texte bleu */
+}
+
+/* Style de la balise <output> */
+output {
+  color: blue;                  /* Texte bleu */
+  font-size: larger;            /* Taille de police plus grande */
+}
+
+/* Conteneur des deux groupes d'opérandes */
+.operands {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* Groupe d'un opérande + ses boutons Del/C */
+.operand-group {
+  flex: 1;
+  min-width: 150px;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+/* Champ texte de chaque opérande */
+.operand-group input {
+  width: 100%;                  /* Remplit tout le conteneur */
+  box-sizing: border-box;       /* Inclut la bordure dans la largeur */
+}
+
+/* Ligne des boutons "Del" et "C" */
+.operand-group .buttons1,
+.operand-group .buttons2 {
+  display: flex;                /* Flexbox horizontal */
+  width: 100%;                  /* Pleine largeur */
+  margin-top: 0.2rem;           /* Marge au-dessus */
+  gap: 0.5rem;                  /* Espacement entre boutons */
+}
+
+/* Style des boutons "Del" et "C" pour prendre la même place */
+.operand-group .buttons1 button,
+.operand-group .buttons2 button {
+  flex: 1;                      /* Chaque bouton a le même poids */
+  margin: 0;                    /* Pas de marge interne */
+}
+
+/* Grille 3×4 des touches numériques */
+.keypad1,
+.keypad2 {
+  display: grid;                        /* Grille CSS */
+  grid-template-columns: repeat(3,1fr); /* 3 colonnes égales */
+  gap: 0.2rem;                          /* Espacement interne */
+  width: 97%;                           /* Légère marge extérieure */
+}
+=======
+/* pad opérateurs entre chaque operand */
+/* styles.css */
+
+>>>>>>> develop
+
+/* Carré des opérateurs */
+.operators {
+<<<<<<< HEAD
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.3rem;
+  margin: 0.3rem 0;
+}
+
+/* Label au-dessus des boutons d'opération */
+.operators .selected-op {
+  grid-column: 1 / -1;             
+  font-size: 1.4rem;              
+  font-weight: bold;               
+  color: blue;                     
+  margin: 0.5rem 0 2rem;          
+  text-align: center;              
+}
+
+/* Taille uniforme des boutons d'opération */
+.operators button {
+  width: 6rem;                     
+  height: 3.5rem;                  
+}
+
+/* Mise en page du <form> en grille */
+form {
+  display: grid;
+  grid-template-areas:
+    "operands result"
+    "storage storage";
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.3rem;
+}
+
+/* Zone du résultat (= et output) */
+.result {
+  grid-area: result;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 80px;
+}
+
+/* Zone des boutons Save/Restore */
+.storage-buttons {
+  grid-area: storage;      /* Place dans la zone "storage" */
+  display: flex;           /* Flexbox */
+  justify-content: center; /* Centré horizontalement */
+  margin-top: 1rem;        /* Marge au-dessus */
+}
+
+/* Ajoutez des media queries pour la responsivité */
+@media screen and (max-width: 1086px) {
+  .operand-group {
+    min-width: 120px;
+  }
+=======
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+.operators button {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: white;
+  border: 1px solid orangered;
+  border-radius: 0.25rem;
+  color: orangered;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.operators button.active,
+.operators button:hover {
+  background: orangered;
+  color: white;
+}
+
+
+/* ======================== */
+/* 2. Save / Restore        */
+/* ======================== */
+.storage-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.storage-buttons button {
+  padding: 0.5rem 1rem;
+  background: #28a745;
+  border: none;
+  border-radius: 0.25rem;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.storage-buttons button#restore {
+  background: #ffc107;
+}
+.storage-buttons button:hover {
+  opacity: 0.9;
+>>>>>>> develop
+}
+
+/* ======================== */
+/* 3. Résultat              */
+/* ======================== */
+.result {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  color: #007acc;
+}
+/* styles.css */
+
+<<<<<<< HEAD
+@media screen and (max-width: 480px) {
+  body {
+    font-size: medium;
+    
+  }
+
+  .operand-group {
+    min-width: 80px;
+  }
+
+  .operators button {
+    width: 2.5rem;
+    height: 1.8rem;
+  }
+
+  .keypad1 button,
+  .keypad2 button {
+    padding: 0.2rem;
+    font-size: 0.9em;
+  }
+}
+
+@media screen and (max-width: 320px) {
+  
+  .operand-group {
+    min-width: 60px;
+  }
+
+  .operators button {
+    width: 2rem;
+    height: 1.5rem;
+    font-size: 0.7em;
+    padding: 0.1rem;
+  }
+
+  .keypad1 button,
+  .keypad2 button {
+    padding: 0.1rem;
+    font-size: 0.7em;
+  }
+
+  .result {
+    min-width: 60px;
+  }
+}
+
+@media screen and (max-width: 57px) {
+  * {
+    box-sizing: border-box;
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  html, body {
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0.4rem !important;
+    overflow-x: hidden !important;
+  }
+
+  form {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.1rem !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  .operands {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.05rem !important;
+  }
+
+  .operand-group {
+    min-width: auto !important;
+    width: 100% !important;
+    padding: 0 !important;
+    gap: 0.1rem !important;
+  }
+
+  .operand-group input {
+    width: 100% !important;
+    font-size: 0.6em !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .buttons1,
+  .buttons2 {
+    display: flex !important;
+    gap: 0.05rem !important;
+    width: 100% !important;
+  }
+
+  .buttons1 button,
+  .buttons2 button {
+    flex: 1 1 auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 0.4em !important;
+  }
+
+  .keypad1,
+  .keypad2 {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 0.05rem !important;
+    width: 100% !important;
+  }
+
+  .keypad1 button,
+  .keypad2 button {
+    width: 0.8rem !important;
+    height: 0.8rem !important;
+    font-size: 0.4em !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0.8rem !important;
+  }
+
+  .operators {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 0.05rem !important;
+    width: 100% !important;
+  }
+
+  .operators button {
+    width: 1rem !important;
+    height: 0.8rem !important;
+    font-size: 0.4em !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .result {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-width: auto !important;
+    padding: 0 !important;
+    font-size: 0.5em !important;
+  }
+
+  .storage-buttons {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    gap: 0.05rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  .storage-buttons button {
+    font-size: 0.4em !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  header {
+    font-size: 0.5em !important;
+    padding: 0 !important;
+    margin: 0.1rem 0 !important;
+  }
+}
+=======
+>>>>>>> develop

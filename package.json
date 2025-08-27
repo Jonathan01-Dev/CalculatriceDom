@@ -1,0 +1,27 @@
+{
+  "name": "calculator",
+  "version": "1.0.0",
+  "description": "Calculator with E2E tests and code coverage",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "cypress run",
+    "test:coverage": "cypress run --env coverage=true",
+    "coverage": "nyc report --reporter=html",
+    "cypress:open": "cypress open"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.23.0",
+    "@babel/preset-env": "^7.23.0",
+    "@cypress/code-coverage": "^3.14.3",
+    "@cypress/vite-dev-server": "^6.0.3",
+    "@istanbuljs/nyc-config-babel": "^3.0.0",
+    "babel-plugin-istanbul": "^7.0.0",
+    "cypress": "^14.3.2",
+    "istanbul-lib-coverage": "^3.2.0",
+    "nyc": "^15.1.0",
+    "vite": "^4.4.9",
+    "vite-plugin-istanbul": "^2.9.0"
+  }
+}
